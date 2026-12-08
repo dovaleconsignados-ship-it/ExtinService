@@ -1,0 +1,26 @@
+# Arquivos compilados e de build
+target/
+build/
+dist/
+*.class
+*.jar
+
+# Configurações locais do NetBeans (caminhos da máquina de cada dev)
+nbproject/private/
+**/nbproject/private/
+
+# Configurações de outras IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
