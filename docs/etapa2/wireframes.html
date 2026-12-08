@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExtinService — Projeto de Interfaces (Wireframes)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+
+  :root {
+    --red:       #C0392B;
+    --red-light: #E74C3C;
+    --red-pale:  #FADBD8;
+    --charcoal:  #2C3E50;
+    --gray-dark: #5D6D7E;
+    --gray-mid:  #BDC3C7;
+    --gray-light:#ECF0F1;
+    --white:     #FFFFFF;
+    --wire-bg:   #F7F9FC;
+    --wire-border:#A0AEC0;
+    --wire-fill: #E2E8F0;
+    --wire-accent:#CBD5E0;
+    --annotation:#E67E22;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #F0F2F5;
+    color: var(--charcoal);
+  }
+
+  /* ── CAPA DO DOCUMENTO ── */
+  .doc-cover {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 60px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 200px;
+  }
+  .doc-cover h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -1px; }
+  .doc-cover h1 span { color: var(--red-light); }
+  .doc-cover .meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--gray-mid); text-align: right; line-height: 1.8; }
+
+  /* ── SEÇÕES ── */
+  .section {
+    padding: 48px 80px;
+    border-bottom: 1px solid var(--gray-mid);
+    background: var(--white);
+  }
+  .section:nth-child(even) { background: var(--wire-bg); }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+
+  /* ── PALETA DE CORES ── */
+  .palette-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .swatch {
+    width: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  }
+  .swatch-color { height: 64px; }
+  .swatch-info  { padding: 8px; background: var(--white); font-size: 0.72rem; font-family: 'IBM Plex Mono', monospace; line-height: 1.5; }
+  .swatch-info strong { display: block; font-size: 0.76rem; font-weight: 600; }
+
+  /* ── TIPOGRAFIA ── */
+  .typo-sample { margin-bottom: 20px; }
+  .typo-sample .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--gray-dark); margin-bottom: 4px; }
+  .t-h1  { font-size: 2rem;   font-weight: 700; color: var(--charcoal); }
+  .t-h2  { font-size: 1.4rem; font-weight: 600; color: var(--charcoal); }
+  .t-body{ font-size: 1rem;   font-weight: 400; color: var(--charcoal); }
+  .t-cap { font-size: 0.8rem; font-weight: 400; color: var(--gray-dark); }
+  .t-mono{ font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--charcoal); }
+
+  /* ── LAYOUT DE WIREFRAMES ── */
+  .screen-wrapper {
+    margin-bottom: 64px;
+  }
+  .screen-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .screen-number {
+    background: var(--red);
+    color: var(--white);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.95rem; flex-shrink: 0;
+  }
+  .screen-name { font-size: 1.15rem; font-weight: 600; }
+  .screen-desc { font-size: 0.85rem; color: var(--gray-dark); margin-top: 2px; }
+
+  /* Frame da janela desktop */
+  .desktop-frame {
+    background: var(--wire-bg);
+    border: 2px solid var(--wire-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,.10);
+    width: 860px;
+    position: relative;
+  }
+  .df-titlebar {
+    background: var(--charcoal);
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 7px;
+  }
+  .df-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .df-dot.close  { background: var(--red-light); }
+  .df-dot.min    { background: #F39C12; }
+  .df-dot.max    { background: #27AE60; }
+  .df-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--gray-mid); margin-left: 12px; }
+
+  /* Elementos wireframe genéricos */
+  .wf-box    { background: var(--wire-fill); border: 1.5px solid var(--wire-border); border-radius: 4px; }
+  .wf-btn    { background: var(--wire-accent); border: 1.5px solid var(--wire-border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 600; color: var(--charcoal); cursor: default; }
+  .wf-btn.primary { background: var(--red); border-color: var(--red); color: var(--white); }
+  .wf-input  { background: var(--white); border: 1.5px solid var(--wire-border); border-radius: 4px; }
+  .wf-label  { font-size: 0.72rem; color: var(--gray-dark); margin-bottom: 3px; }
+  .wf-text   { font-size: 0.8rem; color: var(--charcoal); }
+  .wf-placeholder { font-size: 0.78rem; color: var(--wire-border); font-style: italic; padding: 6px 10px; }
+
+  /* Anotação com seta */
+  .annotation {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--annotation);
+    background: #FEF9EC;
+    border: 1px dashed var(--annotation);
+    border-radius: 4px;
+    padding: 3px 8px;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  /* ── TELA 1: LOGIN ── */
+  .t1-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    min-height: 480px;
+    position: relative;
+  }
+  .t1-logo { text-align: center; margin-bottom: 32px; }
+  .t1-logo-icon {
+    width: 56px; height: 56px;
+    background: var(--red);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 1.6rem;
+  }
+  .t1-logo h2 { font-size: 1.3rem; font-weight: 700; color: var(--charcoal); }
+  .t1-logo p  { font-size: 0.78rem; color: var(--gray-dark); }
+  .t1-card {
+    background: var(--white);
+    border: 1.5px solid var(--wire-border);
+    border-radius: 8px;
+    padding: 32px 40px;
+    width: 340px;
+  }
+  .t1-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 24px; }
+  .t1-field { margin-bottom: 16px; }
+  .t1-actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .t1-link { font-size: 0.75rem; color: var(--gray-dark); text-align: center; }
+
+  /* ── TELA 2: DASHBOARD ── */
+  .t2-sidebar {
+    width: 200px;
+    background: var(--charcoal);
+    min-height: 420px;
+    padding: 20px 0;
+    flex-shrink: 0;
+  }
+  .t2-sidebar-logo {
+    padding: 0 20px 20px;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--white);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 12px;
+  }
+  .t2-sidebar-logo span { color: var(--red-light); }
+  .t2-nav-item {
+    padding: 9px 20px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,.65);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .t2-nav-item.active { background: rgba(192,57,43,.35); color: var(--white); }
+  .t2-nav-item .ico { font-size: 1rem; }
+  .t2-main { flex: 1; padding: 20px; }
+  .t2-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .t2-topbar h2 { font-size: 1rem; font-weight: 600; }
+  .t2-cards { display: flex; gap: 14px; margin-bottom: 20px; }
+  .t2-card {
+    flex: 1;
+    background: var(--white);
+    border: 1.5px solid var(--wire-border);
+    border-radius: 8px;
+    padding: 14px;
+    position: relative;
+  }
+  .t2-card-label { font-size: 0.7rem; color: var(--gray-dark); margin-bottom: 4px; }
+  .t2-card-value { font-size: 1.5rem; font-weight: 700; color: var(--charcoal); }
+  .t2-card-accent { position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: 8px 0 0 8px; }
+  .t2-table-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .t2-table-header span { font-size: 0.85rem; font-weight: 600; }
+  .t2-table {
+    background: var(--white);
+    border: 1.5px solid var(--wire-border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .t2-table-row {
+    display: flex;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+    border-bottom: 1px solid var(--gray-light);
+    align-items: center;
+    gap: 8px;
+  }
+  .t2-table-row.header { background: var(--wire-fill); font-weight: 600; }
+  .t2-table-row:last-child { border-bottom: none; }
+  .col-id   { width: 60px; }
+  .col-cli  { flex: 1; }
+  .col-svc  { width: 120px; }
+  .col-status { width: 80px; }
+  .status-badge {
+    font-size: 0.65rem; font-weight: 600; padding: 2px 8px;
+    border-radius: 12px; text-align: center;
+  }
+  .badge-open    { background: #EBF5FB; color: #2471A3; border: 1px solid #AED6F1; }
+  .badge-done    { background: #EAFAF1; color: #1E8449; border: 1px solid #A9DFBF; }
+  .badge-pending { background: #FEF9E7; color: #B7950B; border: 1px solid #F9E79F; }
+
+  /* ── TELA 3: NOVA OS ── */
+  .t3-body { padding: 20px; }
+  .t3-breadcrumb { font-size: 0.72rem; color: var(--gray-dark); margin-bottom: 16px; }
+  .t3-breadcrumb span { color: var(--charcoal); font-weight: 600; }
+  .t3-card {
+    background: var(--white);
+    border: 1.5px solid var(--wire-border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .t3-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--gray-light); }
+  .t3-section-title { font-size: 0.75rem; font-weight: 600; color: var(--red);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; margin-top: 20px; }
+  .form-row { display: flex; gap: 16px; margin-bottom: 12px; }
+  .form-field { flex: 1; }
+  .form-field.w2 { flex: 2; }
+  .t3-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;
+    padding-top: 16px; border-top: 1px solid var(--gray-light); }
+
+  /* ── FLUXO DE NAVEGAÇÃO ── */
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .flow-screen {
+    background: var(--white);
+    border: 2px solid var(--wire-border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .flow-screen .num {
+    width: 26px; height: 26px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+  }
+  .flow-screen .name { font-size: 0.8rem; font-weight: 600; }
+  .flow-screen .desc { font-size: 0.68rem; color: var(--gray-dark); margin-top: 4px; }
+  .flow-arrow {
+    font-size: 1.4rem; color: var(--gray-mid); padding: 0 6px; line-height: 1;
+  }
+  .flow-arrow-cond {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 8px; font-size: 0.65rem; color: var(--gray-dark);
+  }
+  .flow-arrow-cond span { font-size: 1.2rem; color: var(--gray-mid); }
+
+  /* ── ACESSIBILIDADE ── */
+  .access-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+  .access-card {
+    background: var(--white);
+    border: 1.5px solid var(--wire-border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .access-icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .access-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+  .access-items { list-style: none; }
+  .access-items li { font-size: 0.78rem; color: var(--gray-dark); padding: 3px 0; padding-left: 14px; position: relative; }
+  .access-items li::before { content: '▸'; position: absolute; left: 0; color: var(--red); }
+
+  /* Contraste */
+  .contrast-row { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .contrast-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1.5px solid var(--wire-border);
+    border-radius: 6px; padding: 8px 14px; font-size: 0.78rem;
+  }
+  .contrast-sample { width: 36px; height: 22px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+  .contrast-ratio  { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #27AE60; }
+
+  /* ── LEGENDA ── */
+  .legend { display: flex; gap: 20px; font-size: 0.78rem; color: var(--gray-dark); margin-bottom: 20px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-box { width: 20px; height: 14px; border-radius: 3px; }
+
+  /* Helpers */
+  .flex { display: flex; }
+  .mt8 { margin-top: 8px; }
+  .mt16 { margin-top: 16px; }
+  .small-note { font-size: 0.78rem; color: var(--gray-dark); margin-top: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="doc-cover">
+  <div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--gray-mid);margin-bottom:8px;letter-spacing:2px;">PROJETO DE INTERFACES — ETAPA 2</div>
+    <h1>Extin<span>Service</span></h1>
+    <p style="color:var(--gray-mid);margin-top:8px;font-size:0.95rem;">Sistema de Gestão de Ordens de Serviço para Extintores</p>
+  </div>
+  <div class="meta">
+    Versão 2.0 — Revisada (3 telas)<br>
+    Software Desktop<br>
+    Linguagem: Java<br>
+    UX/UI — Wireframes + Guia de Estilo
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SEÇÃO 1 — GUIA DE ESTILO
+═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Seção 01</div>
+  <div class="section-title">Guia de Estilo Visual</div>
+
+  <!-- Paleta -->
+  <div style="margin-bottom:36px;">
+    <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:16px;">Paleta de Cores</h3>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C0392B;"></div>
+        <div class="swatch-info"><strong>Vermelho Principal</strong>#C0392B<br>Ações primárias, ícone de marca</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E74C3C;"></div>
+        <div class="swatch-info"><strong>Vermelho Hover</strong>#E74C3C<br>Estado hover de botões</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FADBD8;"></div>
+        <div class="swatch-info"><strong>Vermelho Suave</strong>#FADBD8<br>Fundos de alertas</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2C3E50;"></div>
+        <div class="swatch-info"><strong>Carvão</strong>#2C3E50<br>Barra superior, textos títulos</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#5D6D7E;"></div>
+        <div class="swatch-info"><strong>Cinza Médio</strong>#5D6D7E<br>Textos secundários</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ECF0F1;border:1px solid #BDC3C7;"></div>
+        <div class="swatch-info"><strong>Cinza Claro</strong>#ECF0F1<br>Fundos, separadores</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFFFF;border:1px solid #BDC3C7;"></div>
+        <div class="swatch-info"><strong>Branco</strong>#FFFFFF<br>Painéis e cards</div>
+      </div>
+    </div>
+    <div class="contrast-row">
+      <div style="font-size:0.78rem;color:var(--gray-dark);align-self:center;margin-right:4px;"><strong>Razões de contraste (WCAG AA):</strong></div>
+      <div class="contrast-chip">
+        <div class="contrast-sample" style="background:#C0392B;color:#fff;">Aa</div>
+        Branco s/ Vermelho <span class="contrast-ratio">5.1:1 ✓</span>
+      </div>
+      <div class="contrast-chip">
+        <div class="contrast-sample" style="background:#2C3E50;color:#fff;">Aa</div>
+        Branco s/ Carvão <span class="contrast-ratio">10.3:1 ✓</span>
+      </div>
+      <div class="contrast-chip">
+        <div class="contrast-sample" style="background:#ECF0F1;color:#2C3E50;">Aa</div>
+        Carvão s/ Cinza <span class="contrast-ratio">7.8:1 ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tipografia -->
+  <div>
+    <h3 style="font-size:0.95rem;font-weight:600;margin-bottom:16px;">Tipografia — IBM Plex Sans</h3>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;">
+      <div class="typo-sample">
+        <div class="tag">H1 · 2rem · Bold 700</div>
+        <div class="t-h1">Extin Service</div>
+      </div>
+      <div class="typo-sample">
+        <div class="tag">H2 · 1.4rem · SemiBold 600</div>
+        <div class="t-h2">Ordens de Serviço</div>
+      </div>
+      <div class="typo-sample">
+        <div class="tag">Corpo · 1rem · Regular 400</div>
+        <div class="t-body">Recarga de CO₂ · Cliente: João Silva</div>
+      </div>
+      <div class="typo-sample">
+        <div class="tag">Legenda · 0.8rem · Regular</div>
+        <div class="t-cap">Criado em 01/06/2026 — Status: Aberta</div>
+      </div>
+      <div class="typo-sample">
+        <div class="tag">Monospace · IBM Plex Mono · 0.85rem</div>
+        <div class="t-mono">OS-2026-0047 · ABC-123</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SEÇÃO 2 — FLUXO DE NAVEGAÇÃO
+═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Seção 02</div>
+  <div class="section-title">Fluxo de Navegação entre Telas</div>
+
+  <div class="flow-diagram">
+    <div class="flow-screen">
+      <div class="num">1</div>
+      <div class="name">Login</div>
+      <div class="desc">Autenticação do usuário</div>
+    </div>
+    <div class="flow-arrow-cond">
+      <span>→</span>
+      <span style="color:#27AE60;">sucesso</span>
+    </div>
+    <div class="flow-screen">
+      <div class="num">2</div>
+      <div class="name">Dashboard</div>
+      <div class="desc">Visão geral e lista de OS</div>
+    </div>
+    <div class="flow-arrow-cond">
+      <span>⇄</span>
+      <span>+ Nova OS</span>
+    </div>
+    <div class="flow-screen" style="border-color:var(--red);">
+      <div class="num">3</div>
+      <div class="name">Nova OS</div>
+      <div class="desc">Cadastro de ordem de serviço</div>
+    </div>
+  </div>
+
+  <p class="small-note" style="margin-top:20px;">
+    ↩ A Tela 3 (Nova OS) é um diálogo modal aberto a partir do Dashboard. Os botões "Salvar OS" e "Cancelar"
+    retornam sempre à Tela 2, que é atualizada automaticamente com a nova ordem de serviço.
+    Ações de concluir e excluir uma OS são feitas diretamente na tabela do Dashboard, sem precisar de uma tela extra.
+  </p>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SEÇÃO 3 — WIREFRAMES
+═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Seção 03</div>
+  <div class="section-title">Wireframes das Telas</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box" style="background:var(--wire-fill);border:1.5px solid var(--wire-border);"></div> Área de conteúdo</div>
+    <div class="legend-item"><div class="legend-box" style="background:var(--white);border:1.5px solid var(--wire-border);"></div> Painel / card</div>
+    <div class="legend-item"><div class="legend-box" style="background:var(--red);"></div> Botão primário (ação principal)</div>
+    <div class="legend-item"><div class="legend-box" style="background:var(--wire-accent);border:1.5px solid var(--wire-border);"></div> Botão secundário</div>
+    <div class="legend-item"><div class="legend-box" style="background:var(--white);border:1.5px solid var(--wire-border);"></div> Campo de entrada</div>
+  </div>
+
+  <!-- ──────────────────────────────────────
+       TELA 1 — LOGIN
+  ────────────────────────────────────── -->
+  <div class="screen-wrapper">
+    <div class="screen-header">
+      <div class="screen-number">1</div>
+      <div>
+        <div class="screen-name">Tela de Login</div>
+        <div class="screen-desc">Ponto de entrada do sistema. Autenticação por e-mail e senha.</div>
+      </div>
+    </div>
+
+    <div style="position:relative;display:inline-block;">
+      <div class="desktop-frame">
+        <div class="df-titlebar">
+          <div class="df-dot close"></div>
+          <div class="df-dot min"></div>
+          <div class="df-dot max"></div>
+          <div class="df-title">ExtinService v1.0</div>
+        </div>
+
+        <!-- Conteúdo Login -->
+        <div class="t1-body" style="background:linear-gradient(135deg,#ECF0F1 0%,#F7F9FC 100%);">
+          <div class="t1-logo">
+            <div class="t1-logo-icon">🧯</div>
+            <h2>ExtinService</h2>
+            <p>Gestão de Ordens de Serviço</p>
+          </div>
+
+          <div class="t1-card">
+            <h3>Entrar no sistema</h3>
+
+            <div class="t1-field">
+              <div class="wf-label">E-mail do usuário</div>
+              <div class="wf-input" style="height:34px;">
+                <div class="wf-placeholder">usuario@empresa.com</div>
+              </div>
+            </div>
+
+            <div class="t1-field">
+              <div class="wf-label">Senha</div>
+              <div class="wf-input" style="height:34px;">
+                <div class="wf-placeholder">••••••••</div>
+              </div>
+            </div>
+
+            <div class="t1-actions">
+              <div class="wf-btn primary" style="height:38px;">Entrar</div>
+              <div class="t1-link">Esqueci minha senha</div>
+            </div>
+          </div>
+
+          <!-- Anotações -->
+          <div class="annotation" style="left:640px;top:80px;">① Logo + nome do sistema</div>
+          <div class="annotation" style="left:640px;top:180px;">② Campo e-mail (input text)</div>
+          <div class="annotation" style="left:640px;top:230px;">③ Campo senha (input password)</div>
+          <div class="annotation" style="left:640px;top:300px;">④ Botão primário "Entrar"</div>
+          <div class="annotation" style="left:640px;top:340px;">⑤ Link recuperação de senha</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="small-note">
+      <strong>Comportamento:</strong> Campos obrigatórios exibem borda vermelha e mensagem de erro abaixo ao ficarem vazios.
+      Ao autenticar com sucesso, o sistema navega para a Tela 2 (Dashboard).
+      Tecla <code>Tab</code> navega entre campos; <code>Enter</code> aciona o botão "Entrar".
+    </p>
+  </div>
+
+
+  <!-- ──────────────────────────────────────
+       TELA 2 — DASHBOARD
+  ────────────────────────────────────── -->
+  <div class="screen-wrapper">
+    <div class="screen-header">
+      <div class="screen-number">2</div>
+      <div>
+        <div class="screen-name">Dashboard — Lista de Ordens de Serviço</div>
+        <div class="screen-desc">Tela principal após login. Tabela de OS e ações diretas (concluir, excluir, nova).</div>
+      </div>
+    </div>
+
+    <div style="position:relative;display:inline-block;">
+      <div class="desktop-frame">
+        <div class="df-titlebar">
+          <div class="df-dot close"></div>
+          <div class="df-dot min"></div>
+          <div class="df-dot max"></div>
+          <div class="df-title">ExtinService — Dashboard</div>
+        </div>
+
+        <!-- Barra superior escura -->
+        <div style="background:var(--charcoal);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:#fff;font-size:0.85rem;font-weight:700;">ExtinService — Ordens de Serviço</span>
+          <span style="color:var(--gray-mid);font-size:0.7rem;">Usuário: Admin</span>
+        </div>
+
+        <!-- Tabela de OS -->
+        <div style="padding:16px;">
+          <div class="t2-table">
+            <div class="t2-table-row header">
+              <div class="col-id">Nº OS</div>
+              <div class="col-cli">Cliente</div>
+              <div class="col-svc">Tipo de Serviço</div>
+              <div style="width:80px;">Valor (R$)</div>
+              <div class="col-status">Status</div>
+            </div>
+            <div class="t2-table-row">
+              <div class="col-id wf-text" style="font-family:'IBM Plex Mono',monospace;">0001</div>
+              <div class="col-cli wf-text">João Silva</div>
+              <div class="col-svc wf-text">Recarga</div>
+              <div class="wf-text" style="width:80px;">85,00</div>
+              <div class="col-status"><span class="status-badge badge-open">Aberta</span></div>
+            </div>
+            <div class="t2-table-row">
+              <div class="col-id wf-text" style="font-family:'IBM Plex Mono',monospace;">0002</div>
+              <div class="col-cli wf-text">Maria Souza</div>
+              <div class="col-svc wf-text">Pintura</div>
+              <div class="wf-text" style="width:80px;">60,00</div>
+              <div class="col-status"><span class="status-badge badge-done">Concluída</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rodapé com botões -->
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:0 16px 16px;">
+          <div class="wf-btn" style="padding:8px 16px;font-size:0.75rem;">Sair</div>
+          <div class="wf-btn" style="padding:8px 16px;font-size:0.75rem;">Excluir OS</div>
+          <div class="wf-btn" style="padding:8px 16px;font-size:0.75rem;">Concluir OS</div>
+          <div class="wf-btn primary" style="padding:8px 16px;font-size:0.75rem;">+ Nova OS</div>
+        </div>
+
+        <!-- Anotações -->
+        <div class="annotation" style="position:relative;margin-top:0;display:inline-block;margin-left:16px;margin-bottom:10px;">① Tabela exibe todas as OS &nbsp; ② Selecionar linha antes de Concluir/Excluir &nbsp; ③ "+ Nova OS" abre a Tela 3</div>
+      </div>
+    </div>
+
+    <p class="small-note">
+      <strong>Comportamento:</strong> O usuário seleciona uma linha da tabela e usa os botões "Concluir OS" ou "Excluir OS"
+      para agir sobre aquela ordem. "Excluir OS" pede confirmação antes de remover. O botão "+ Nova OS" abre a Tela 3
+      como uma janela modal. "Sair" pede confirmação e fecha o sistema.
+    </p>
+  </div>
+
+
+  <!-- ──────────────────────────────────────
+       TELA 3 — NOVA ORDEM DE SERVIÇO
+  ────────────────────────────────────── -->
+  <div class="screen-wrapper">
+    <div class="screen-header">
+      <div class="screen-number">3</div>
+      <div>
+        <div class="screen-name">Nova Ordem de Serviço</div>
+        <div class="screen-desc">Janela modal aberta a partir do Dashboard. Formulário simples com os dados essenciais.</div>
+      </div>
+    </div>
+
+    <div style="position:relative;display:inline-block;">
+      <div class="desktop-frame" style="width:460px;">
+        <div class="df-titlebar">
+          <div class="df-dot close"></div>
+          <div class="df-dot min"></div>
+          <div class="df-dot max"></div>
+          <div class="df-title">Nova Ordem de Serviço</div>
+        </div>
+
+        <!-- Cabeçalho -->
+        <div style="background:var(--charcoal);padding:14px 16px;">
+          <span style="color:#fff;font-size:0.85rem;font-weight:700;">Nova Ordem de Serviço</span>
+        </div>
+
+        <!-- Formulário -->
+        <div style="padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--white);">
+          <div>
+            <div class="wf-label">Nome do cliente *</div>
+            <div class="wf-input" style="height:30px;"><div class="wf-placeholder">Ex: João Silva</div></div>
+          </div>
+          <div>
+            <div class="wf-label">CPF / CNPJ *</div>
+            <div class="wf-input" style="height:30px;"><div class="wf-placeholder">000.000.000-00</div></div>
+          </div>
+          <div>
+            <div class="wf-label">Telefone</div>
+            <div class="wf-input" style="height:30px;"><div class="wf-placeholder">(00) 00000-0000</div></div>
+          </div>
+          <div>
+            <div class="wf-label">Nº Série do Extintor *</div>
+            <div class="wf-input" style="height:30px;"><div class="wf-placeholder">ABC-001</div></div>
+          </div>
+          <div>
+            <div class="wf-label">Tipo do Extintor *</div>
+            <div class="wf-input" style="height:30px;"><div class="wf-placeholder">PQS ▾</div></div>
+          </div>
+          <div>
+            <div class="wf-label">Tipo de Serviço *</div>
+            <div class="wf-input" style="height:30px;"><div class="wf-placeholder">Recarga ▾</div></div>
+          </div>
+          <div>
+            <div class="wf-label">Valor do Serviço (R$) *</div>
+            <div class="wf-input" style="height:30px;width:48%;"><div class="wf-placeholder">0,00</div></div>
+          </div>
+        </div>
+
+        <!-- Ações -->
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--gray-light);background:var(--white);">
+          <div class="wf-btn" style="padding:8px 18px;">Cancelar</div>
+          <div class="wf-btn primary" style="padding:8px 18px;">Salvar OS</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="small-note">
+      <strong>Campos obrigatórios</strong> marcados com <strong>*</strong>: nome, CPF/CNPJ, número de série, tipo de
+      extintor, tipo de serviço e valor. O valor é validado como numérico antes de salvar.
+      "Salvar OS" cria a ordem e fecha a janela, retornando ao Dashboard já atualizado.
+      "Cancelar" fecha sem salvar nada.
+    </p>
+  </div>
+
+</div><!-- fim seção 3 -->
+
+
+<!-- ═══════════════════════════════════════
+     SEÇÃO 4 — ACESSIBILIDADE
+═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Seção 04</div>
+  <div class="section-title">Considerações de Acessibilidade</div>
+
+  <div class="access-grid">
+    <div class="access-card">
+      <div class="access-icon">⌨️</div>
+      <div class="access-title">Navegação por Teclado</div>
+      <ul class="access-items">
+        <li>Todos os controles interativos acessíveis via <code>Tab</code></li>
+        <li>Ordem de tabulação segue o fluxo visual (cima → baixo, esquerda → direita)</li>
+        <li><code>Enter</code> aciona botões e links com foco</li>
+        <li><code>Esc</code> fecha modais e cancela ações</li>
+        <li>Botões do rodapé navegáveis com setas e <code>Tab</code></li>
+      </ul>
+    </div>
+
+    <div class="access-card">
+      <div class="access-icon">🔍</div>
+      <div class="access-title">Contraste e Visibilidade</div>
+      <ul class="access-items">
+        <li>Todos os pares de cores atendem WCAG 2.1 nível AA (razão ≥ 4.5:1)</li>
+        <li>Tamanho mínimo de fonte: 12px (0.75rem)</li>
+        <li>Foco visível com borda de 2px na cor de destaque</li>
+        <li>Campos com erro exibem ícone + borda vermelha + texto</li>
+        <li>Status das OS diferenciados por cor <em>e</em> rótulo de texto</li>
+      </ul>
+    </div>
+
+    <div class="access-card">
+      <div class="access-icon">🏷️</div>
+      <div class="access-title">Rótulos e Semântica</div>
+      <ul class="access-items">
+        <li>Todo campo de formulário possui <code>&lt;label&gt;</code> associado</li>
+        <li>Campos obrigatórios indicados por asterisco <em>e</em> atributo <code>required</code></li>
+        <li>Botões com texto descritivo (não apenas ícone)</li>
+        <li>Mensagens de erro vinculadas ao campo via <code>aria-describedby</code></li>
+        <li>Títulos de seção em hierarquia correta (H1 → H2 → H3)</li>
+      </ul>
+    </div>
+
+    <div class="access-card">
+      <div class="access-icon">📐</div>
+      <div class="access-title">Tamanho de Alvos</div>
+      <ul class="access-items">
+        <li>Área clicável mínima de 44 × 44 px para todos os botões</li>
+        <li>Espaçamento de pelo menos 8px entre elementos interativos</li>
+        <li>Linhas da tabela com altura ≥ 36px para facilitar clique</li>
+        <li>Campos de texto com altura mínima de 32px</li>
+      </ul>
+    </div>
+
+    <div class="access-card">
+      <div class="access-icon">💬</div>
+      <div class="access-title">Feedback ao Usuário</div>
+      <ul class="access-items">
+        <li>Validação com mensagem inline logo abaixo de cada campo inválido</li>
+        <li>Confirmação visual (toast / snackbar) após salvar ou excluir</li>
+        <li>Modal de confirmação antes de ações destrutivas (excluir OS)</li>
+        <li>Estado de carregamento indicado (spinner + texto "Aguarde…")</li>
+        <li>Título da janela atualizado conforme a tela ativa</li>
+      </ul>
+    </div>
+
+    <div class="access-card">
+      <div class="access-icon">📋</div>
+      <div class="access-title">Tabela de Ordens de Serviço</div>
+      <ul class="access-items">
+        <li>Cabeçalho da tabela com contraste reforçado e texto em negrito</li>
+        <li>Status diferenciado por cor <em>e</em> rótulo de texto (não só pela cor)</li>
+        <li>Linha selecionada com destaque visual claro antes de Concluir/Excluir</li>
+        <li>Diálogos de confirmação sempre exigem ação explícita do usuário</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     RODAPÉ
+═══════════════════════════════════════ -->
+<div style="background:var(--charcoal);color:var(--gray-mid);padding:24px 80px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;display:flex;justify-content:space-between;">
+  <span>ExtinService — Projeto de Interfaces · Etapa 2</span>
+  <span>Software Desktop · Java · Versão 1.0</span>
+</div>
+
+</body>
+</html>
