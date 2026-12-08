@@ -129,7 +129,7 @@ ExtinService/
 | Nome | Função |
 |------|--------|
 | Mariéllen Ramos Teixeira | Desenvolvedora (análise, banco de dados, interface e código) |
-
+| Curso | Técnico em Desenvolvimento de Sistemas |
 ---
 
 ## 📄 Licença
