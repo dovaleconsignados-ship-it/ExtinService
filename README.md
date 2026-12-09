@@ -18,7 +18,7 @@ Sistema desktop para gestão de inspeção, manutenção e recarga de extintores
 | 2 | Wireframes das telas | ✅ Concluída |
 | 3 | Protótipo das telas em Java Swing | ✅ Concluída |
 | 4 | Sistema integrado ao banco de dados MySQL | ✅ Concluída |
-| 5 | Versionamento com Git e GitHub | 🔄 Em andamento |
+| 5 | Versionamento com Git e GitHub | ✅ Concluída |
 
 ---
 
